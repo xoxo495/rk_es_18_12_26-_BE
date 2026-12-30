@@ -2,6 +2,8 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+const authRoute = require("./routes/auth");
+
 const app = express();
 const allowOrigin = (process.env.CORS_ORIGIN || "http://localhost:5173")
   .split(",")
@@ -15,6 +17,9 @@ app.use(
 );
 
 app.use(express.json());
+
+app.use("/api/auth", authRoute);
+
 app.use((req, res) => {
   res.status(404).json({ message: "Route tidak ditemukan" });
 });
