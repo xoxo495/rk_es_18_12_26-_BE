@@ -92,3 +92,10 @@ async function delete_permission(req, res) {
     });
   }
 }
+
+module.exports = {
+  index,
+  create,
+  update,
+  delete_permission,
+};
