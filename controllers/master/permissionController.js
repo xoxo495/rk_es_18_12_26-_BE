@@ -73,3 +73,22 @@ async function update(req, res) {
     });
   }
 }
+
+async function delete_permission(req, res) {
+  try {
+    const [row] = await permissionModel.deletePermission(req.params.id);
+    if (row.length === 0) {
+      return res.status(400).json({
+        message: "Tidak ada data yang sesuai",
+      });
+    }
+    return res.status(201).json({
+      message: "Data berhasil di hapus!",
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      message: "Data tidak dapat dihapus!",
+    });
+  }
+}
