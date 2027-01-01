@@ -84,3 +84,10 @@ async function delete_role(req, res) {
     });
   }
 }
+
+module.exports = {
+  index,
+  create,
+  update,
+  delete_role,
+};
