@@ -20,7 +20,7 @@ async function register(req, res) {
 
     const existingUser = await findUserByEmail(email);
     if (existingUser) {
-      return res.status(409).json({
+      return res.status(400).json({
         message: "Email yang di masukkan sudah terdaftar",
       });
     }
@@ -30,6 +30,15 @@ async function register(req, res) {
       name,
       email,
       passwordHash,
+    });
+
+    res.status(201).json({
+      message: "Registrasi berhasil!!!",
+      data: {
+        id: userId.id,
+        name: userId.name,
+        email: userId.email,
+      },
     });
   } catch (error) {
     console.error("Register error:", error);
